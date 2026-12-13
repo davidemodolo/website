@@ -46,6 +46,13 @@
     --surface: #1E201E;
     --surface-2: #262826;
 
+    /* Brand colours for the LinkedIn / GitHub CTAs. GitHub uses its light grey:
+       the dark one would vanish on --bg. */
+    --linkedin: #0A66C2;
+    --linkedin-dark: #004182;
+    --github: #C9D1D9;
+    --github-dark: #6E7681;
+
     /* Hard offset shadows. Green is the signature accent; on the dark background these read
        as crisp, branded offsets (a plain black shadow would be invisible on near-black). */
     --shadow-sm: 2px 2px 0 var(--green-mid);
@@ -259,10 +266,108 @@ body {
     line-height: 1.8;
 }
 
-.opportunities-link {
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
+/* Hero CTA: LinkedIn + GitHub right under the intro, above the fold. */
+.hero-cta {
+    margin: 1.25rem auto 1.75rem;
+    text-align: center;
+}
+
+.hero-cta-label {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+}
+
+.hero-cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn.btn-icon svg {
+    flex-shrink: 0;
+}
+
+/* Brand-coloured CTAs: LinkedIn blue, GitHub light grey (dark grey would vanish on --bg). */
+.btn.btn-linkedin {
+    background: var(--linkedin);
+    color: #FFFFFF;
+    box-shadow: 2px 2px 0 var(--linkedin-dark);
+}
+
+.btn.btn-linkedin:hover {
+    box-shadow: 4px 4px 0 var(--linkedin-dark);
+}
+
+.btn.btn-linkedin:active {
+    box-shadow: 1px 1px 0 var(--linkedin-dark);
+}
+
+.btn.btn-github {
+    background: var(--github);
+    color: var(--black);
+    box-shadow: 2px 2px 0 var(--github-dark);
+}
+
+.btn.btn-github:hover {
+    box-shadow: 4px 4px 0 var(--github-dark);
+}
+
+.btn.btn-github:active {
+    box-shadow: 1px 1px 0 var(--github-dark);
+}
+
+.section-cta {
+    margin-top: 1rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.section-cta .btn {
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+/* Navbar: compact LinkedIn/GitHub icons next to Download CV. */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    color: var(--black);
+    border: 2px solid var(--black);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.nav-social:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--black);
+}
+
+.nav-social-linkedin {
+    background: var(--linkedin);
+    color: #FFFFFF;
+}
+
+.nav-social-github {
+    background: var(--github);
+    color: var(--black);
 }
 
 /* ===== CARDS ===== */
@@ -600,12 +705,17 @@ body {
 
 .contact-card .btn {
     margin-top: 1rem;
-    background: var(--black);
-    color: var(--green);
 }
 
-.contact-card .btn:hover {
-    background: var(--green-mid);
+.contact-icon.contact-icon-linkedin {
+    background: var(--linkedin);
+    box-shadow: 2px 2px 0 var(--linkedin-dark);
+    color: #FFFFFF;
+}
+
+.contact-icon.contact-icon-github {
+    background: var(--github);
+    box-shadow: 2px 2px 0 var(--github-dark);
     color: var(--black);
 }
 
